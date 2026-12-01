@@ -28,6 +28,7 @@
 - [兼容性](#兼容性)
 - [目录结构](#目录结构)
 - [开发与打包](#开发与打包)
+- [更新日志](#更新日志)
 - [License](#license)
 
 ---
@@ -116,9 +117,21 @@ npm install
 npm pack
 ```
 
-得到 `dsh-windows-agents-0.2.0.tgz`（`files` 白名单只会打进运行所需的文件），把这个 tgz 作为插件包安装即可。适合分发给别人，或者不想让 profile 指向一个 git 工作区。
+得到 `dsh-windows-agents-<版本号>.tgz`（`files` 白名单只会打进运行所需的文件），把这个 tgz 作为插件包安装即可。适合分发给别人，或者不想让 profile 指向一个 git 工作区。
+
+### 方式 C：直接用 Release 里的 tgz（不 clone、不打包）
+
+1. 打开 [Releases](https://github.com/LXMH1982/dsh-windows-agents/releases/latest)，下载最新版的 `dsh-windows-agents-<版本号>.tgz`。
+2. 在 DSH 的 **Plugins** 页面点 **Add plugin**，选中这个 tgz。
+3. 打开 **设置**，左侧出现「个性化」/ *Personalization* 即安装完成。
 
 > 不需要手工编辑 profile 的 `package.json` 或 `cordis.patch.yml`，也不需要自己跑包管理器 —— 安装、启用、重启都由 DSH 的插件管理器完成。安装后改动对新会话生效，重启 DSH 依然在。
+
+### 升级到新版本
+
+1. 用新版 tgz 再装一次（方式 B 自己 `npm pack`，或方式 C 直接下 Releases 里的包），同名的 bundle 会被替换。
+2. 替换已安装的包后重启 DSH，让新的 JavaScript 模块代次生效。
+3. 改了什么看 [CHANGELOG.md](CHANGELOG.md)；每个发布版本都对应仓库里一个同名 tag 和一个 GitHub Release。
 
 ## 使用指南
 
@@ -257,6 +270,7 @@ locale/en.json      插件卡片标题与描述（英文）
 locale/zh.json      插件卡片标题与描述（中文）
 docs/DETAIL.md      插件详情页正文
 icon.svg            插件图标
+CHANGELOG.md        版本变更记录（随 tgz 分发）
 ```
 
 ## 开发与打包
@@ -269,6 +283,15 @@ npm pack        # 生成 tgz，files 白名单控制内容
 - 仓库里的目录名沿用开发时的 `dsh-plugin-global-agents`，而包名、仓库名是 `dsh-windows-agents`。安装与引用一律以 `package.json` 的 `name` 为准。
 - `package.json` 保留 `private: true`：这是给 DSH 安装的 bundle，不走 npm 公共发布，分发用 `npm pack` 出来的 tgz。
 - `.gitignore` 排除了 `node_modules/` 与 `*.tgz`；`.gitattributes` 统一 LF 行尾，避免 Windows 检出后整文件 diff。
+
+## 更新日志
+
+每个版本的改动见 [CHANGELOG.md](CHANGELOG.md)。版本号、tag、Release 三者同名，源码归档与 tgz 都在 Release 页面上：
+
+| 版本 | 日期 | 说明 |
+|---|---|---|
+| [0.2.1](https://github.com/LXMH1982/dsh-windows-agents/releases/tag/v0.2.1) | 2026-12-01 | 发布整理：CHANGELOG、Release 直装说明、发布字段 |
+| [0.2.0](https://github.com/LXMH1982/dsh-windows-agents/releases/tag/v0.2.0) | 2026-11-18 | 首个版本：设置分区、字节预算、原子保存、清空 |
 
 ## License
 
