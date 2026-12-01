@@ -2,6 +2,20 @@
 
 本项目的主要变更记录在此文件。版本号遵循语义化版本；每条版本号对应仓库里一个同名 tag 与 GitHub Release。
 
+## 0.2.2 — 2026-12-01
+
+仓库迁移，功能与 0.2.1 相同。
+
+### Changed
+
+- 仓库从 `dsh-windows-agents` 迁到独立的 `dsh-personalization`：README 的 clone 地址、Releases 链接、更新日志表格，以及 `package.json` 的 `repository` / `homepage` / `bugs` 全部指向新仓库。
+- 包名保持 `dsh-windows-agents` 不变 —— 插件在 profile 里的行名依赖它，改名会让已安装的部署对不上。
+
+### Notes
+
+- 原仓库 `dsh-windows-agents` 改为承载子代理角色组（`@local/dsh-agent-roster`）。
+- `v0.2.0` / `v0.2.1` 两个 tag 与 Release 已同步迁到本仓库，附件字节与迁移前完全相同（SHA256 未变）。
+
 ## 0.2.1 — 2026-12-01
 
 对外发布整理，功能与 0.2.0 相同。

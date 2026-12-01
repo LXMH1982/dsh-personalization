@@ -1,4 +1,4 @@
-# dsh-windows-agents
+# dsh-windows-agents（个性化 / Personalization）
 
 > 给 DeepSeek Harness 加一个页面，用来编辑**用户全局** `AGENTS.md` —— 就是每个会话在项目指令之前都会加载的那份「长期规矩」。
 
@@ -98,8 +98,8 @@ DeepSeek Harness 的 `@deepseek-ai/dsh-agent-instructions` 会在会话的**第�
 ### 方式 A：从本地目录安装（推荐，改代码时也用这个）
 
 ```bash
-git clone https://github.com/LXMH1982/dsh-windows-agents.git
-cd dsh-windows-agents
+git clone https://github.com/LXMH1982/dsh-personalization.git
+cd dsh-personalization
 npm install
 ```
 
@@ -121,7 +121,7 @@ npm pack
 
 ### 方式 C：直接用 Release 里的 tgz（不 clone、不打包）
 
-1. 打开 [Releases](https://github.com/LXMH1982/dsh-windows-agents/releases/latest)，下载最新版的 `dsh-windows-agents-<版本号>.tgz`。
+1. 打开 [Releases](https://github.com/LXMH1982/dsh-personalization/releases/latest)，下载最新版的 `dsh-windows-agents-<版本号>.tgz`。
 2. 在 DSH 的 **Plugins** 页面点 **Add plugin**，选中这个 tgz。
 3. 打开 **设置**，左侧出现「个性化」/ *Personalization* 即安装完成。
 
@@ -280,7 +280,7 @@ npm install     # 只有 @deepseek-ai/schemastery 一个依赖
 npm pack        # 生成 tgz，files 白名单控制内容
 ```
 
-- 仓库里的目录名沿用开发时的 `dsh-plugin-global-agents`，而包名、仓库名是 `dsh-windows-agents`。安装与引用一律以 `package.json` 的 `name` 为准。
+- 仓库叫 `dsh-personalization`（2026-12-01 从 `dsh-windows-agents` 迁出独立），目录名沿用开发时的 `dsh-plugin-global-agents`，包名仍是 `dsh-windows-agents` —— 改包名会打断已安装 profile 里的插件行名，所以只换仓库不换包名。安装与引用一律以 `package.json` 的 `name` 为准。
 - `package.json` 保留 `private: true`：这是给 DSH 安装的 bundle，不走 npm 公共发布，分发用 `npm pack` 出来的 tgz。
 - `.gitignore` 排除了 `node_modules/` 与 `*.tgz`；`.gitattributes` 统一 LF 行尾，避免 Windows 检出后整文件 diff。
 
@@ -290,8 +290,9 @@ npm pack        # 生成 tgz，files 白名单控制内容
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| [0.2.1](https://github.com/LXMH1982/dsh-windows-agents/releases/tag/v0.2.1) | 2026-12-01 | 发布整理：CHANGELOG、Release 直装说明、发布字段 |
-| [0.2.0](https://github.com/LXMH1982/dsh-windows-agents/releases/tag/v0.2.0) | 2026-11-18 | 首个版本：设置分区、字节预算、原子保存、清空 |
+| [0.2.2](https://github.com/LXMH1982/dsh-personalization/releases/tag/v0.2.2) | 2026-12-01 | 迁到独立仓库 `dsh-personalization`，更新全部仓库链接（功能不变） |
+| [0.2.1](https://github.com/LXMH1982/dsh-personalization/releases/tag/v0.2.1) | 2026-12-01 | 发布整理：CHANGELOG、Release 直装说明、发布字段 |
+| [0.2.0](https://github.com/LXMH1982/dsh-personalization/releases/tag/v0.2.0) | 2026-11-18 | 首个版本：设置分区、字节预算、原子保存、清空 |
 
 ## License
 
